@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { array, object, string, ValidationError, validate } from "..";
+import { array, number, object, string, ValidationError, validate } from "..";
 
 describe("validate", () => {
   it("should return the validated value when validation succeeds", () => {
@@ -80,6 +80,10 @@ describe("validate", () => {
     } catch (error) {
       expect((error as ValidationError).name).toBe("ValidationError");
     }
+  });
+
+  it.each([NaN, Infinity, -Infinity])("should display %s instead of null", (value) => {
+    expect(() => validate(value, number())).toThrow(`received value: ${String(value)}`);
   });
 
   it("should name the path of a nested failure in the message", () => {
