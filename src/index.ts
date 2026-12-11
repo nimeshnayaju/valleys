@@ -849,7 +849,9 @@ function formatError(failure: ValidationFailure): string {
   if (Object.values(failure.rules).some((value) => value !== undefined)) {
     message += ` with rules: ${JSON.stringify(failure.rules)}`;
   }
-  message += `; received value: ${JSON.stringify(failure.input)}`;
+  const input = failure.input;
+  const formattedInput = typeof input === "number" && !Number.isFinite(input) ? String(input) : JSON.stringify(input);
+  message += `; received value: ${formattedInput}`;
   return message;
 }
 
